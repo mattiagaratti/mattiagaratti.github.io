@@ -7,11 +7,11 @@
     "modes": [
       {
         "label": "In person",
-        "value": "in my office (no appointment needed)"
+        "value": "In my office (no appointment needed)"
       },
       {
         "label": "Online",
-        "value": "via Microsoft Teams (by appointment)"
+        "value": "ia Microsoft Teams (by appointment)"
       }
     ]
   },
