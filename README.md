@@ -94,7 +94,7 @@ La palette (scala di blu di Prussia `prussian-50…950` + accento `glacier`) e i
 
 ## Hosting
 
-Il sito è statico (solo HTML/CSS/JS), quindi funziona gratis su:
+Il sito è statico (solo HTML/CSS/JS), quindi funziona su:
 
 - **GitHub Pages** (attuale): workflow in `.github/workflows/deploy.yml`.
   Una tantum: *Settings → Pages → Build and deployment → Source: GitHub Actions*.
