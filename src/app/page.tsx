@@ -136,7 +136,7 @@ export default function HomePage() {
                 </p>
               ))}
             </Reveal>
-            <Reveal className="mt-12 grid gap-3 sm:grid-cols-2">
+            {/* <Reveal className="mt-12 grid gap-3 sm:grid-cols-2">
               {home.affiliations.map((a) => (
                 <a
                   key={a.name}
@@ -152,7 +152,7 @@ export default function HomePage() {
                   <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-prussian-300 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-glacier" />
                 </a>
               ))}
-            </Reveal>
+            </Reveal> */}
           </div>
         </div>
       </section>
