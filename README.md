@@ -1,7 +1,6 @@
 # mattiagaratti.github.io
 
 Sito personale di Mattia Garatti, costruito con [Next.js](https://nextjs.org) (export statico) e Tailwind CSS.
-Viene pubblicato gratis su GitHub Pages a ogni push su `main`.
 
 ## Aggiornare i contenuti (senza toccare il codice)
 
