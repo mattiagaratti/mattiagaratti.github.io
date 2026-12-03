@@ -22,16 +22,13 @@ export function PageHero({
     <section className="relative overflow-hidden border-b border-prussian-500/20">
       {photo && (
         <div aria-hidden className="absolute inset-y-0 right-0 w-full md:w-[62%]">
+          {/* Performance (iOS Safari): pre-tinted photo + gradient overlays instead of mask/blend */}
           <div
             className="absolute inset-0 bg-cover bg-center opacity-55 md:opacity-80"
-            style={{
-              backgroundImage: `url("${image(photo).src}")`,
-              maskImage: "linear-gradient(to right, transparent, #000 55%), linear-gradient(to top, transparent, #000 40%)",
-              maskComposite: "intersect",
-              WebkitMaskComposite: "source-in",
-            }}
+            style={{ backgroundImage: `url("${image(photo).src}")` }}
           />
-          <div className="absolute inset-0 bg-prussian-700/35 mix-blend-color" />
+          <div className="absolute inset-0 bg-gradient-to-r from-prussian-900 to-transparent to-55%" />
+          <div className="absolute inset-0 bg-gradient-to-t from-prussian-900 to-transparent to-40%" />
         </div>
       )}
       <div className="absolute inset-0 bg-gradient-to-r from-prussian-900 via-prussian-900/85 to-transparent md:via-prussian-900/60" />

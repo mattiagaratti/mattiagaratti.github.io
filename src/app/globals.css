@@ -320,13 +320,11 @@ dialog.modal::backdrop {
   background: rgb(0 12 22 / 0);
   transition:
     background 0.3s,
-    backdrop-filter 0.3s,
     overlay 0.3s allow-discrete,
     display 0.3s allow-discrete;
 }
 dialog.modal[open]::backdrop {
-  background: rgb(0 12 22 / 0.75);
-  backdrop-filter: blur(6px);
+  background: rgb(0 12 22 / 0.82);
 }
 @starting-style {
   dialog.modal[open]::backdrop {

@@ -35,9 +35,9 @@ export function Header({ name, nav }: { name: string; nav: NavItem[] }) {
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
       <div
-        className={`mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 rounded-full border pl-2 pr-2 transition-all duration-500 ease-out-expo sm:pl-3 ${
+        className={`mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 rounded-full border pl-2 pr-2 transition-[background-color,border-color,box-shadow] duration-500 ease-out-expo sm:pl-3 ${
           scrolled || open
-            ? "border-prussian-500/30 bg-prussian-900/75 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.8)] backdrop-blur-xl"
+            ? "border-prussian-500/30 bg-prussian-900/92 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.8)]"
             : "border-transparent bg-transparent"
         }`}
       >
@@ -82,7 +82,7 @@ export function Header({ name, nav }: { name: string; nav: NavItem[] }) {
       {/* Mobile menu */}
       <div
         id="mobile-menu"
-        className={`mx-auto mt-2 max-w-6xl overflow-hidden rounded-3xl border border-prussian-500/30 bg-prussian-900/95 backdrop-blur-xl transition-all duration-500 ease-out-expo lg:hidden ${
+        className={`mx-auto mt-2 max-w-6xl overflow-hidden rounded-3xl border border-prussian-500/30 bg-prussian-900/[0.97] transition-all duration-500 ease-out-expo lg:hidden ${
           open ? "max-h-[80vh] opacity-100" : "pointer-events-none max-h-0 border-transparent opacity-0"
         }`}
         aria-hidden={!open}

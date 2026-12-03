@@ -11,7 +11,7 @@
     will-change: transform;
     opacity: .92;
     transition: opacity .25s ease;
-    filter: drop-shadow(0 4px 5px rgba(0, 18, 39, .18));
+    /* no filter: a drop-shadow re-rendered every frame is very slow on iOS Safari */
 }
 
 #site-whale *, #site-whale svg {

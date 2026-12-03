@@ -19,6 +19,11 @@ const SIZES = [
   { suffix: "lg", width: 1600 },
 ];
 const BACKGROUND_WIDTH = 2200;
+// Bump when the processing below changes, to regenerate cached images.
+const VERSION = 2;
+// Backgrounds are desaturated and tinted towards Prussian blue here, once, at build time,
+// instead of using mix-blend-mode in the browser (very slow on iOS Safari).
+const PRUSSIAN = { r: 0, g: 49, b: 83 };
 
 async function* walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -54,7 +59,7 @@ for await (const file of walk(SRC)) {
 
   const outputs = sizes.map((s) => ({ ...s, file: path.join(OUT, `${base}.${s.suffix}.webp`) }));
   const fresh =
-    previous[key] && (await Promise.all(outputs.map((o) => isFresh(file, o.file)))).every(Boolean);
+    previous[key]?.v === VERSION && (await Promise.all(outputs.map((o) => isFresh(file, o.file)))).every(Boolean);
 
   if (fresh) {
     manifest[key] = previous[key];
@@ -71,14 +76,12 @@ for await (const file of walk(SRC)) {
   for (const o of outputs) {
     await mkdir(path.dirname(o.file), { recursive: true });
     const w = Math.min(o.width, width);
-    await sharp(file)
-      .rotate()
-      .resize({ width: w, withoutEnlargement: true })
-      .webp({ quality: isBackground ? 70 : 78 })
-      .toFile(o.file);
+    let img = sharp(file).rotate().resize({ width: w, withoutEnlargement: true });
+    if (isBackground) img = img.modulate({ saturation: 0.35 }).tint(PRUSSIAN);
+    await img.webp({ quality: isBackground ? 70 : 78 }).toFile(o.file);
     variants[o.suffix] = { src: `/_img/${base}.${o.suffix}.webp`, width: w };
   }
-  manifest[key] = { width, height, variants };
+  manifest[key] = { v: VERSION, width, height, variants };
   processed++;
 }
 

@@ -48,16 +48,15 @@ export default function HomePage() {
       {/* ---------- Hero ---------- */}
       <section className="relative overflow-hidden">
         <div aria-hidden className="absolute inset-0">
+          {/* Performance (iOS Safari): no blur/blend/mask here. The photo is pre-tinted at build time
+              and faded with plain gradient overlays, the glow is a radial gradient instead of blur(). */}
           <div
             className="absolute inset-0 bg-cover bg-center opacity-25"
-            style={{
-              backgroundImage: `url("${image(site.backgrounds.home).src}")`,
-              maskImage: "linear-gradient(to bottom, #000 20%, transparent 95%)",
-            }}
+            style={{ backgroundImage: `url("${image(site.backgrounds.home).src}")` }}
           />
-          <div className="absolute inset-0 bg-prussian-700/40 mix-blend-color" />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent from-20% to-prussian-900 to-95%" />
           <div className="lattice absolute inset-0" />
-          <div className="absolute -left-40 top-1/3 h-[34rem] w-[34rem] rounded-full bg-prussian-600/40 blur-[120px]" />
+          <div className="absolute -left-72 top-[10%] h-[52rem] w-[52rem] rounded-full bg-[radial-gradient(closest-side,rgb(11_66_105/0.45),transparent)]" />
           <div className="absolute bottom-0 inset-x-0 h-40 bg-gradient-to-t from-prussian-900 to-transparent" />
         </div>
 
@@ -91,7 +90,7 @@ export default function HomePage() {
             </div>
 
             <div className="animate-rise relative mx-auto w-full max-w-[17rem] md:max-w-[19rem]" style={d(200)}>
-              <div className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-prussian-500/30 via-transparent to-glacier/10 blur-2xl" />
+              <div className="absolute -inset-12 bg-[radial-gradient(closest-side,rgb(29_87_133/0.35),transparent)]" />
               <div className="relative overflow-hidden rounded-[2rem] ring-1 ring-prussian-400/30">
                 <Img
                   src={home.photo}
