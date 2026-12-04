@@ -54,6 +54,11 @@
       "icon": "images/orcid.svg"
     },
     {
+      "label": "Google Scholar",
+      "href": "https://scholar.google.com/citations?user=iTjRIScAAAAJ&hl=it",
+      "icon": "images/google-scholar.svg"
+    },
+    {
       "label": "ResearchGate",
       "href": "https://www.researchgate.net/profile/Mattia-Garatti",
       "icon": "images/researchgate.svg"

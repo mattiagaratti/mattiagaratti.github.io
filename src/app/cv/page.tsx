@@ -19,7 +19,7 @@ export default function CvPage() {
           className="btn btn-primary animate-rise mt-8"
           style={{ "--delay": "220ms" } as React.CSSProperties}
         >
-          <FileText className="h-4 w-4" /> Download full CV (PDF)
+          <FileText className="h-4 w-4" /> See the full CV
         </a>
       </PageHero>
       <PageBody>
@@ -82,7 +82,7 @@ export default function CvPage() {
             </span>
             <span className="flex-1">
               <span className="block text-prussian-50">{cv.pdf.text}</span>
-              <span className="mt-1 block font-mono text-xs text-prussian-300">garatti_CV.pdf</span>
+              {/* <span className="mt-1 block font-mono text-xs text-prussian-300">garatti_CV.pdf</span> */}
             </span>
             <ArrowUpRight className="h-5 w-5 text-prussian-300 transition group-hover:text-glacier" />
           </a>

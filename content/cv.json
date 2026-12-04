@@ -100,8 +100,8 @@
     }
   ],
   "pdf": {
-    "text": "A detailed version of my CV is also available at the link below.",
+    "text": "A detailed version of my CV",
     "label": "Open CV",
-    "href": "documents/garatti_CV.pdf?v=01_2026"
+    "href": "documents/garatti_CV.pdf"
   }
 }

@@ -38,8 +38,15 @@
 }
 
 #site-whale .whale-tail {
-    transform-origin: 157px 98px;
-    animation: whale-tail 1.8s ease-in-out infinite;
+    transform-box: view-box;
+    transform-origin: 128px 99px;
+    animation: whale-tail 2.4s ease-in-out infinite;
+}
+
+#site-whale .whale-flukes {
+    transform-box: view-box;
+    transform-origin: 177px 88px;
+    animation: whale-flukes 2.4s ease-in-out infinite;
 }
 
 #site-whale .whale-flipper {
@@ -60,6 +67,7 @@
 
 #site-whale .whale-bob,
 #site-whale .whale-tail,
+#site-whale .whale-flukes,
 #site-whale .whale-flipper,
 #site-whale .whale-eye,
 #site-whale .whale-spout {
@@ -155,8 +163,13 @@ body.is-menu-visible #whale-toggle {
 }
 
 @keyframes whale-tail {
-    0%, 100% { transform: rotate(-8deg); }
-    50% { transform: rotate(9deg); }
+    0%, 100% { transform: skewY(-12deg); }
+    52% { transform: skewY(10deg); }
+}
+
+@keyframes whale-flukes {
+    10%, 100%, 0% { transform: rotate(-6deg) scaleY(.88); }
+    62% { transform: rotate(10deg) scaleY(.68); }
 }
 
 @keyframes whale-flipper {

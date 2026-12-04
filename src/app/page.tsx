@@ -5,6 +5,7 @@ import { Rich } from "@/lib/markup";
 import { Img } from "@/components/Img";
 import { Reveal } from "@/components/Reveal";
 import { NewsList } from "@/components/NewsList";
+import { NewsPhoto } from "@/components/NewsPhoto";
 import { MGlyph } from "@/components/Logo";
 import { SectionTitle } from "@/components/PageHero";
 import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from "@/components/icons";
@@ -29,7 +30,7 @@ export default function HomePage() {
           <Rich text={n.text} />
         </p>
         {n.image && (
-          <div className="aspect-[4/3] w-full shrink-0 overflow-hidden rounded-2xl bg-prussian-800 ring-1 ring-prussian-500/25 sm:w-44">
+          <NewsPhoto full={image(n.fullImage ?? n.image)} alt={n.alt ?? ""}>
             <Img
               src={n.image}
               alt={n.alt ?? ""}
@@ -37,7 +38,7 @@ export default function HomePage() {
               className={`h-full w-full transition-transform duration-700 ease-out-expo group-hover:scale-105 ${n.image.endsWith(".svg") ? "object-contain p-7" : "object-cover"
                 }`}
             />
-          </div>
+          </NewsPhoto>
         )}
       </div>
     </article>
@@ -136,7 +137,25 @@ export default function HomePage() {
                 </p>
               ))}
             </Reveal>
-            {/* <Reveal className="mt-12 grid gap-3 sm:grid-cols-2">
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- Affiliations ---------- */}
+      <section id="affiliations" className="relative border-t border-prussian-500/20">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:px-8 md:grid-cols-[1fr_1.7fr] md:gap-16 md:py-28">
+          <Reveal className="md:sticky md:top-28 md:self-start">
+            <SectionTitle title={home.affiliationsTitle} />
+          </Reveal>
+          <div>
+            <Reveal className="prose-site justified-p text-[1.075rem] leading-[1.8] text-prussian-200">
+              {home.affiliationsText.map((p, i) => (
+                <p key={i}>
+                  <Rich text={p} />
+                </p>
+              ))}
+            </Reveal>
+            <Reveal className="mt-12 grid gap-3 sm:grid-cols-2">
               {home.affiliations.map((a) => (
                 <a
                   key={a.name}
@@ -152,7 +171,7 @@ export default function HomePage() {
                   <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-prussian-300 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-glacier" />
                 </a>
               ))}
-            </Reveal> */}
+            </Reveal>
           </div>
         </div>
       </section>
@@ -160,12 +179,12 @@ export default function HomePage() {
       {/* ---------- News ---------- */}
       <section id="news" className="relative border-t border-prussian-500/20 bg-prussian-850/50">
         <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-28">
-          <Reveal className="mb-6 flex flex-wrap items-end justify-between gap-4">
-            <SectionTitle title={home.newsTitleExpanded} className="!mb-0" />
-          </Reveal>
-          <Reveal>
-            <NewsList items={newsItems} initial={home.newsInitiallyVisible} />
-          </Reveal>
+          <NewsList
+            items={newsItems}
+            initial={home.newsInitiallyVisible}
+            title={<SectionTitle title={home.newsTitle} className="!mb-0" />}
+            expandedTitle={<SectionTitle title={home.newsTitleExpanded} className="!mb-0" />}
+          />
         </div>
       </section>
 
@@ -179,7 +198,7 @@ export default function HomePage() {
                 Get in <span className="italic text-glacier">touch</span>
               </h2>
               <p className="mt-6 max-w-sm text-prussian-200">
-                Questions about research, teaching or collaborations: write me an email or drop by my office.
+                Questions about research, teaching or collaborations? Write me an email or drop by my office.
               </p>
             </div>
             <ul className="divide-y divide-prussian-500/20 border-y border-prussian-500/20">

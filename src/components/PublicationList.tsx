@@ -92,13 +92,13 @@ export function PublicationList({
 
       <dialog
         ref={dialogRef}
-        className="modal p-0"
+        className="modal overflow-y-auto p-0"
         onClose={() => history.replaceState(null, "", location.pathname)}
         onClick={(e) => e.target === dialogRef.current && close()}
         aria-labelledby="pub-title"
       >
         {current && (
-          <div className="relative max-h-[inherit] overflow-y-auto p-6 sm:p-9">
+          <div className="relative p-6 sm:p-9">
             <button
               type="button"
               onClick={close}
@@ -142,7 +142,7 @@ export function PublicationList({
 
             <h3 className="eyebrow mb-3 mt-9">Cite (BibTeX)</h3>
             <div className="relative">
-              <pre className="overflow-x-auto rounded-xl border border-prussian-500/25 bg-prussian-950 p-4 pr-14 font-mono text-[0.78rem] leading-relaxed text-prussian-100">
+              <pre className="whitespace-pre-wrap [overflow-wrap:anywhere] rounded-xl border border-prussian-500/25 bg-prussian-950 p-4 pr-14 font-mono text-[0.78rem] leading-relaxed text-prussian-100">
                 <code>{current.bibtex || "Not available"}</code>
               </pre>
               {current.bibtex && (

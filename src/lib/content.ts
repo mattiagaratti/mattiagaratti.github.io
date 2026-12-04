@@ -12,7 +12,7 @@ import privateLessonsJson from "@content/private-lessons.json";
 export type Link = { label: string; href: string };
 export type LabelValue = { label: string; value: string };
 
-export type NewsItem = { date: string; end?: string; image?: string; alt?: string; text: string };
+export type NewsItem = { date: string; end?: string; image?: string; fullImage?: string; alt?: string; text: string };
 
 export type Publication = {
   id: string;

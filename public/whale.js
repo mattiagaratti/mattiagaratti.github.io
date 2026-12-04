@@ -19,17 +19,26 @@
         <div class="whale-heading"><div class="whale-bob">
             <svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg" focusable="false">
                 <defs>
-                    <linearGradient id="whale-blue" x1="0" y1="0" x2="0.7" y2="1">
+                    <linearGradient id="whale-blue" gradientUnits="userSpaceOnUse" x1="48" y1="54" x2="82" y2="132">
                         <stop stop-color="#a5e4ed"/><stop offset="1" stop-color="#55a9c8"/>
                     </linearGradient>
                 </defs>
-                <g class="whale-tail" fill="#63b4cf" stroke="#24637e" stroke-width="2.5" stroke-linejoin="round">
-                    <path d="M151 96 Q172 90 181 70 Q169 62 174 45 Q190 46 198 61 Q203 44 216 43 Q221 68 198 78 Q188 106 157 111Z"/>
-                    <path d="M183 75 Q190 75 198 65" fill="none" stroke="#3d8fae"/>
+                <g class="whale-tail" stroke="#24637e" stroke-width="2.5" stroke-linejoin="round">
+                    <!-- The stock bends at the body. The flukes pitch around its narrow end. -->
+                    <path d="M126 79 C145 93 161 97 178 87 Q182 85 184 90 C169 105 153 117 126 124"
+                        fill="url(#whale-blue)"/>
+                    <g class="whale-flukes">
+                        <path d="M177 88 C178 78 191 75 202 74 Q211 73 218 67
+                            C215 78 206 86 198 88 Q192 91 185 88 Q190 96 186 102
+                            C182 109 173 114 163 115 C169 109 170 103 170 99 Q170 91 177 88Z"
+                            fill="#6dbcd3"/>
+                        <path d="M176 89 Q185 81 197 79 Q190 83 182 89 Q183 97 176 103 Q179 95 176 89Z"
+                            fill="#57a4c1" stroke="none"/>
+                    </g>
                 </g>
-                <path d="M25 76 C33 53 63 49 92 55 C119 60 127 89 156 92 Q166 93 173 87 C169 108 145 124 108 127 C73 131 32 123 23 103 Q18 91 25 76Z"
+                <path d="M128 80.5 C115 71 109 59 92 55 C63 49 33 53 25 76 Q18 91 23 103 C32 123 73 131 108 127 Q119 126 128 123.5"
                     fill="url(#whale-blue)" stroke="#24637e" stroke-width="2.5"/>
-                <path d="M24 101 C55 112 94 115 130 105 Q147 102 160 100 C147 116 126 125 107 126 C71 130 34 122 24 101Z" fill="#d5eef0"/>
+                <path d="M24 101 C55 112 94 115 127 107 Q137 105 145 101 C134 111 122 122 107 126 C71 130 34 122 24 101Z" fill="#d5eef0"/>
                 <path d="M55 113 Q71 121 88 120 M72 111 Q89 119 105 117 M91 110 Q108 116 122 112"
                     fill="none" stroke="#96cbd5" stroke-width="2" stroke-linecap="round"/>
                 <path class="whale-flipper" d="M101 99 Q114 102 126 117 Q110 130 99 117 Q94 110 101 99Z"
@@ -65,40 +74,112 @@
 
     let paused = saved.paused === true;
     let bounds;
+    let segments = [];
+    let perimeter = 0;
+    let distance = 0;
     let x = 0;
     let y = 0;
+    let tilt = 0;
     let direction = saved.direction === 1 ? 1 : -1;
-    let route = null;
     let frame = null;
     let previousTime = null;
     let menuOpen = document.body.classList.contains('is-menu-visible');
     const heading = whale.querySelector('.whale-heading');
+    const headerBar = document.querySelector('header > :first-child');
     // Keep the tail, blink and spout in the same phase across full page loads.
     const animationEpoch = Number.isFinite(saved.epoch) ? saved.epoch : Date.now();
     whale.style.setProperty('--whale-delay', `${-(Date.now() - animationEpoch) / 1000}s`);
 
-    function measure() {
+    function normalise(value, min, max) {
+        return max === min ? 0 : clamp((value - min) / (max - min), 0, 1);
+    }
+
+    function measure(relativeX, relativeY) {
         const width = whale.offsetWidth;
         const height = whale.offsetHeight;
         const viewportWidth = document.documentElement.clientWidth;
         const viewportHeight = window.innerHeight;
-        bounds = {
-            left: 8,
-            right: Math.max(8, viewportWidth - width - 8),
-            top: Math.min(64, Math.max(8, viewportHeight - height - 8)),
-            bottom: Math.max(8, viewportHeight - height - 64)
-        };
-        bounds.bottom = Math.max(bounds.top, bounds.bottom);
+        const button = toggle.getBoundingClientRect();
+        const edge = 8;
+        const left = Math.min(edge, Math.max(0, viewportWidth - width));
+        const right = Math.max(left, viewportWidth - width - edge);
+        const bottom = Math.max(0, viewportHeight - height - edge);
+        const top = Math.min(bottom, (headerBar?.getBoundingClientRect().bottom || 0) + edge);
+        const clearance = 15;
+        const buttonLeft = clamp(button.left - width - clearance, left, right);
+        const buttonTop = clamp(button.top - height - clearance, top, bottom);
+        // Keep the bottom edge low except directly around the button and its safe-area inset.
+        const hasDetour = buttonLeft > left + 4 && buttonLeft < right && buttonTop > top + 4 && buttonTop < bottom;
+        const floor = hasDetour ? bottom : buttonTop;
+        bounds = { left, right, top, bottom: floor };
+        const corners = [[left, top], [right, top]];
+        if (hasDetour) corners.push([right, buttonTop], [buttonLeft, buttonTop], [buttonLeft, bottom]);
+        else corners.push([right, floor]);
+        corners.push([left, floor]);
+        segments = [];
+        perimeter = 0;
+        x = left;
+        y = top;
+        if (right === left || floor === top) return;
+
+        // Sample the short rounded turns only on resize. Swimming then interpolates straight segments.
+        const points = [];
+        for (let i = 0; i < corners.length; i++) {
+            const [cx, cy] = corners[i];
+            const [px, py] = corners[(i + corners.length - 1) % corners.length];
+            const [nx, ny] = corners[(i + 1) % corners.length];
+            const inLength = Math.hypot(cx - px, cy - py);
+            const outLength = Math.hypot(nx - cx, ny - cy);
+            const radius = Math.min(20, inLength / 2, outLength / 2);
+            const startX = cx + (px - cx) * radius / inLength;
+            const startY = cy + (py - cy) * radius / inLength;
+            const endX = cx + (nx - cx) * radius / outLength;
+            const endY = cy + (ny - cy) * radius / outLength;
+            for (let step = 0; step <= 8; step++) {
+                const t = step / 8;
+                const s = 1 - t;
+                points.push([s * s * startX + 2 * s * t * cx + t * t * endX,
+                    s * s * startY + 2 * s * t * cy + t * t * endY]);
+            }
+        }
+
+        // Old sessions and viewport changes both map to the nearest point on the border.
+        const targetX = left + relativeX * (right - left);
+        const targetY = top + relativeY * (floor - top);
+        let nearest = Infinity;
+        distance = 0;
+        for (let i = 0; i < points.length; i++) {
+            const [ax, ay] = points[i];
+            const [bx, by] = points[(i + 1) % points.length];
+            const length = Math.hypot(bx - ax, by - ay);
+            if (!length) continue;
+            const dx = (bx - ax) / length;
+            const dy = (by - ay) / length;
+            const offset = clamp((targetX - ax) * dx + (targetY - ay) * dy, 0, length);
+            const gap = Math.hypot(targetX - ax - offset * dx, targetY - ay - offset * dy);
+            if (gap < nearest) {
+                nearest = gap;
+                distance = perimeter + offset;
+            }
+            segments.push({ x: ax, y: ay, dx, dy, start: perimeter, end: perimeter + length });
+            perimeter += length;
+        }
     }
 
-    function draw(tilt = 0) {
+    function draw(delta = 0) {
+        if (perimeter > 0) {
+            distance = (distance + delta * 0.028) % perimeter;
+            const part = segments.find(segment => distance < segment.end);
+            const offset = distance - part.start;
+            x = part.x + offset * part.dx;
+            y = part.y + offset * part.dy;
+            if (Math.abs(part.dx) > 0.08) direction = Math.sign(part.dx);
+            const targetTilt = part.dy * direction * 13;
+            tilt += (targetTilt - tilt) * (1 - Math.exp(-delta / 180));
+        }
         whale.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
         // The illustration faces left; flip it when swimming right.
         heading.style.transform = `scaleX(${direction === 1 ? -1 : 1})`;
-    }
-
-    function normalise(value, min, max) {
-        return max === min ? 0 : clamp((value - min) / (max - min), 0, 1);
     }
 
     function remember() {
@@ -111,21 +192,6 @@
         } catch (_) { /* Storage can be disabled by the visitor. */ }
     }
 
-    function chooseRoute() {
-        let nextX = bounds.left;
-        let nextY = bounds.top;
-        for (let attempt = 0; attempt < 6; attempt++) {
-            nextX = bounds.left + Math.random() * (bounds.right - bounds.left);
-            nextY = bounds.top + Math.random() * (bounds.bottom - bounds.top);
-            if (Math.hypot(nextX - x, nextY - y) > 160) break;
-        }
-        if (Math.abs(nextX - x) > 12) direction = nextX > x ? 1 : -1;
-        route = {
-            fromX: x, fromY: y, toX: nextX, toY: nextY, elapsed: 0,
-            duration: Math.max(6000, Math.hypot(nextX - x, nextY - y) / 30 * 1000)
-        };
-    }
-
     function canSwim() {
         return !paused && !reducedMotion.matches && !document.hidden && !menuOpen;
     }
@@ -133,16 +199,9 @@
     function tick(time) {
         frame = null;
         if (!canSwim()) return;
-        if (!route) chooseRoute();
-        route.elapsed += previousTime === null ? 0 : Math.min(time - previousTime, 64);
+        const delta = previousTime === null ? 0 : Math.min(time - previousTime, 64);
         previousTime = time;
-        const progress = Math.min(1, route.elapsed / route.duration);
-        const eased = (1 - Math.cos(Math.PI * progress)) / 2;
-        x = route.fromX + (route.toX - route.fromX) * eased;
-        y = route.fromY + (route.toY - route.fromY) * eased;
-        const tilt = clamp((route.toY - route.fromY) / Math.max(100, Math.abs(route.toX - route.fromX)) * direction * 12, -8, 8);
-        draw(tilt * Math.sin(Math.PI * progress));
-        if (progress === 1) route = null;
+        draw(delta);
         frame = requestAnimationFrame(tick);
     }
 
@@ -166,18 +225,8 @@
         if (canSwim()) frame = requestAnimationFrame(tick);
     }
 
-    function restAtEdge() {
-        x = bounds.right;
-        y = bounds.bottom;
-        direction = -1;
-        route = null;
-        draw();
-    }
-
-    measure();
-    x = bounds.left + (Number.isFinite(saved.x) ? clamp(saved.x, 0, 1) : 0.9) * (bounds.right - bounds.left);
-    y = bounds.top + (Number.isFinite(saved.y) ? clamp(saved.y, 0, 1) : 0.72) * (bounds.bottom - bounds.top);
-    if (reducedMotion.matches) restAtEdge();
+    measure(Number.isFinite(saved.x) ? clamp(saved.x, 0, 1) : 0.76,
+        Number.isFinite(saved.y) ? clamp(saved.y, 0, 1) : 1);
     draw();
     syncActivity();
 
@@ -198,19 +247,10 @@
         }
     }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
     window.addEventListener('resize', () => {
-        const relativeX = normalise(x, bounds.left, bounds.right);
-        const relativeY = normalise(y, bounds.top, bounds.bottom);
-        measure();
-        x = bounds.left + relativeX * (bounds.right - bounds.left);
-        y = bounds.top + relativeY * (bounds.bottom - bounds.top);
-        route = null;
-        if (reducedMotion.matches) restAtEdge();
+        measure(normalise(x, bounds.left, bounds.right), normalise(y, bounds.top, bounds.bottom));
         draw();
     });
-    reducedMotion.addEventListener('change', () => {
-        if (reducedMotion.matches) restAtEdge();
-        syncActivity();
-    });
+    reducedMotion.addEventListener('change', syncActivity);
     window.addEventListener('pagehide', () => {
         remember();
         if (frame !== null) cancelAnimationFrame(frame);

@@ -10,7 +10,7 @@ export default function PublicationsPage() {
     <>
       <PageHero
         title="Publications"
-        subtitle="Papers and preprints. Click on a title for the abstract, links and BibTeX."
+        subtitle="Papers and preprints. Click on a title for more information."
         photo={site.backgrounds.publications}
       />
       <PageBody wide>

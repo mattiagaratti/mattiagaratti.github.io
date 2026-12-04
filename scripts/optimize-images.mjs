@@ -4,7 +4,9 @@
 // the site automatically serves the optimized copies from public/_img/.
 // Results are cached: an image is re-processed only when the original changes.
 
-import { readdir, stat, mkdir, writeFile, readFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { existsSync } from "node:fs";
+import { readdir, mkdir, writeFile, readFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
@@ -33,15 +35,6 @@ async function* walk(dir) {
   }
 }
 
-async function isFresh(src, out) {
-  try {
-    const [a, b] = await Promise.all([stat(src), stat(out)]);
-    return b.mtimeMs >= a.mtimeMs;
-  } catch {
-    return false;
-  }
-}
-
 let previous = {};
 try {
   previous = JSON.parse(await readFile(MANIFEST, "utf8"));
@@ -58,15 +51,17 @@ for await (const file of walk(SRC)) {
   const sizes = isBackground ? [{ suffix: "bg", width: BACKGROUND_WIDTH }] : SIZES;
 
   const outputs = sizes.map((s) => ({ ...s, file: path.join(OUT, `${base}.${s.suffix}.webp`) }));
-  const fresh =
-    previous[key]?.v === VERSION && (await Promise.all(outputs.map((o) => isFresh(file, o.file)))).every(Boolean);
+  // A replacement photo can retain a date older than its cached thumbnails.
+  const source = await readFile(file);
+  const sourceHash = createHash("sha256").update(source).digest("hex");
+  const cached = previous[key];
 
-  if (fresh) {
-    manifest[key] = previous[key];
+  if (cached?.v === VERSION && cached.sourceHash === sourceHash && outputs.every((o) => existsSync(o.file))) {
+    manifest[key] = cached;
     continue;
   }
 
-  const meta = await sharp(file).rotate().metadata();
+  const meta = await sharp(source).metadata();
   // account for EXIF rotation
   const swap = (meta.orientation ?? 1) >= 5;
   const width = swap ? meta.height : meta.width;
@@ -76,12 +71,12 @@ for await (const file of walk(SRC)) {
   for (const o of outputs) {
     await mkdir(path.dirname(o.file), { recursive: true });
     const w = Math.min(o.width, width);
-    let img = sharp(file).rotate().resize({ width: w, withoutEnlargement: true });
+    let img = sharp(source).rotate().resize({ width: w, withoutEnlargement: true });
     if (isBackground) img = img.modulate({ saturation: 0.35 }).tint(PRUSSIAN);
     await img.webp({ quality: isBackground ? 70 : 78 }).toFile(o.file);
-    variants[o.suffix] = { src: `/_img/${base}.${o.suffix}.webp`, width: w };
+    variants[o.suffix] = { src: `/_img/${base}.${o.suffix}.webp?v=${VERSION}-${sourceHash.slice(0, 12)}`, width: w };
   }
-  manifest[key] = { v: VERSION, width, height, variants };
+  manifest[key] = { v: VERSION, sourceHash, width, height, variants };
   processed++;
 }
 
