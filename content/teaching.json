@@ -193,6 +193,7 @@
               }
             ]
           },
+          "materialsNote": "NOTICE: Course shortened due to student strikes.",
           "chapters": {
             "intro": "The following course material is divided into the same chapters covered in class. The theory part is provided by the head of the course.",
             "items": [
@@ -265,7 +266,7 @@
                 ]
               },
               {
-                "title": "Chapter 5: Reference functions",
+                "title": "Chapter 5: Reference functions (not treated)",
                 "links": [
                   {
                     "label": "Theory",
