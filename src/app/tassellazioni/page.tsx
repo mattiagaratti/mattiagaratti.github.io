@@ -214,7 +214,7 @@ export default function TassellazioniPage() {
               indipendenti e continue. Nella comunità accademica, il tassello Hat desta però ancora qualche dubbio: per raggiungere
               l&apos;aperiodicità è infatti necessario utilizzare anche il suo speculare. Questo problema è stato risolto da un altro
               membro della famiglia di tasselli scoperto a maggio 2023 sempre dal team di David Smith, il tassello Spectre. Di fatto
-              è stato trovato un esemplare di tassello di Einstein.
+              è stato trovato un esemplare di tassello di Einstein. Una suo interessante [utilizzo](https://secondotempo.cattolicanews.it/news-la-matematica-e-tutta-intorno-a-noi) può essere trovato nella scuola di Cividate al Piano (BG).
             </p>
             <Figure src="Cattura8.PNG" alt="Il tassello Spectre" max="max-w-md" />
             <p>
