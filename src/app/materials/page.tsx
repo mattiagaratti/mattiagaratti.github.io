@@ -9,7 +9,7 @@ import { ArrowRight, ArrowUpRight } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "Miscellanea",
-  description: "Mattia Garatti’s theses and lecture notes, the OT-PDE-ML seminar, the ParMA research team website and an illustrated introduction to plane tilings.",
+  description: "Theses, lecture notes and an illustrated introduction to plane tilings.",
   alternates: { canonical: "/materials" },
 };
 

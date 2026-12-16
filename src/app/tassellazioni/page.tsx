@@ -6,7 +6,7 @@ import { Img } from "@/components/Img";
 
 export const metadata: Metadata = {
   title: "Tassellazioni",
-  description: "Come si ricopre il piano senza lasciare spazi? Mattia Garatti illustra le tassellazioni periodiche e non periodiche, fino al tassello Einstein.",
+  description: "Come si ricopre il piano senza lasciare spazi? Breve racconto divulgativo sulle tassellazioni periodiche e non periodiche, fino al tassello Einstein.",
   alternates: { canonical: "/tassellazioni" },
 };
 

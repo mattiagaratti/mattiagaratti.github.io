@@ -5,7 +5,7 @@ import { PublicationList } from "@/components/PublicationList";
 
 export const metadata: Metadata = {
   title: "Publications",
-  description: "Papers and preprints by Mattia Garatti on optimal transport and the Schrödinger problem, with abstracts, full texts and BibTeX citations.",
+  description: "Papers and preprints by Mattia Garatti.",
   alternates: { canonical: "/publications" },
 };
 

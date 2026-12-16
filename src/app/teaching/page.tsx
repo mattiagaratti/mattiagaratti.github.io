@@ -9,7 +9,7 @@ import { Clock, FileText, Plus } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "Teaching",
-  description: "Find the timetable, class diary, exercises and homework for Mattia Garatti’s calculus tutorials at Université Paris-Saclay.",
+  description: "Explore all the teaching activities.",
   alternates: { canonical: "/teaching" },
 };
 

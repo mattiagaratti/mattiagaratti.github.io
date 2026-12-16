@@ -8,7 +8,7 @@ import { ArrowUpRight, FileText } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "CV",
-  description: "Mattia Garatti’s academic CV, including his doctoral research at Université Paris-Saclay, education and work experience. Download the full CV as a PDF.",
+  description: "Mattia Garatti’s academic CV.",
   alternates: { canonical: "/cv" },
 };
 

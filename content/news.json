@@ -2,6 +2,14 @@
   "$comment": "News shown on the home page. Order does not matter: they are sorted automatically from the most recent. Dates are YYYY-MM-DD; 'image' is the optional thumbnail; 'fullImage' is the optional uncropped photo; 'end' is optional (for events lasting several days). 'text' supports [link](https://...), **bold** and *italic*.",
   "items": [
     {
+      "date": "2026-12-15",
+      "end": "",
+      "image": "images/PremioGemelli_26.jpg",
+      "fullImage": "images/PremioGemelli_26.jpg",
+      "alt": "Premio \"Agostino Gemelli\" 2026",
+      "text": "I have been awarded by [Associazione Ludovico Necchi](https://associazionenecchi.unicatt.it/) with the [Premio \"Agostino Gemelli\"](https://associazionenecchi.unicatt.it/associazione-necchi-home-premio-gemelli) as the best graduate of the Facoltà di Scienze Matematiche, Fisiche e Naturali of Università Cattolica del Sacro Cuore."
+    },
+    {
       "date": "2026-11-23",
       "end": "2026-11-27",
       "image": "images/Pisa_26_news.jpg",

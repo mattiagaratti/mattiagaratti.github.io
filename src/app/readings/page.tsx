@@ -7,7 +7,7 @@ import { ArrowUpRight } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "Suggested Readings",
-  description: "Mattia Garatti recommends books on mathematics, physics and education, with short reviews and links to the Italian editions.",
+  description: "Recommends books on mathematics, physics and education, with short reviews and links to the Italian editions.",
   alternates: { canonical: "/readings" },
 };
 
