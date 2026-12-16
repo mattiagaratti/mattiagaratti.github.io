@@ -5,7 +5,11 @@ import { Reveal } from "@/components/Reveal";
 import { Img } from "@/components/Img";
 import { ArrowUpRight } from "@/components/icons";
 
-export const metadata: Metadata = { title: "Suggested Readings" };
+export const metadata: Metadata = {
+  title: "Suggested Readings",
+  description: "Mattia Garatti recommends books on mathematics, physics and education, with short reviews and links to the Italian editions.",
+  alternates: { canonical: "/readings" },
+};
 
 export default function ReadingsPage() {
   return (

@@ -6,7 +6,11 @@ import { PageBody, PageHero, SectionTitle } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { ArrowUpRight, FileText } from "@/components/icons";
 
-export const metadata: Metadata = { title: "CV" };
+export const metadata: Metadata = {
+  title: "CV",
+  description: "Mattia Garatti’s academic CV, including his doctoral research at Université Paris-Saclay, education and work experience. Download the full CV as a PDF.",
+  alternates: { canonical: "/cv" },
+};
 
 export default function CvPage() {
   return (

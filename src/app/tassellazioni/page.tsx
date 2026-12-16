@@ -4,7 +4,11 @@ import { PageBody, PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { Img } from "@/components/Img";
 
-export const metadata: Metadata = { title: "Tassellazioni" };
+export const metadata: Metadata = {
+  title: "Tassellazioni",
+  description: "Come si ricopre il piano senza lasciare spazi? Mattia Garatti illustra le tassellazioni periodiche e non periodiche, fino al tassello Einstein.",
+  alternates: { canonical: "/tassellazioni" },
+};
 
 const T = "images/tassellazioni/";
 

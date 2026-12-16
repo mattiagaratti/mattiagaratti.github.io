@@ -5,7 +5,11 @@ import { PageBody, PageHero, SectionTitle } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { Mail } from "@/components/icons";
 
-export const metadata: Metadata = { title: "Private lessons" };
+export const metadata: Metadata = {
+  title: "Private lessons",
+  description: "Private lessons with Mattia Garatti in university mathematics, secondary school mathematics and physics, and introductory LaTeX.",
+  alternates: { canonical: "/private_lessons" },
+};
 
 export default function PrivateLessonsPage() {
   return (

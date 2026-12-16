@@ -7,7 +7,11 @@ import { Img } from "@/components/Img";
 import { CardLink } from "@/components/CardLink";
 import { ArrowRight, ArrowUpRight } from "@/components/icons";
 
-export const metadata: Metadata = { title: "Miscellanea" };
+export const metadata: Metadata = {
+  title: "Miscellanea",
+  description: "Mattia Garatti’s theses and lecture notes, the OT-PDE-ML seminar, the ParMA research team website and an illustrated introduction to plane tilings.",
+  alternates: { canonical: "/materials" },
+};
 
 export default function MaterialsPage() {
   return (

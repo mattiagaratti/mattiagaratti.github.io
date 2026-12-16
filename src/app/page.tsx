@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { home, news, site, formatDate } from "@/lib/content";
 import { image } from "@/lib/assets";
@@ -9,6 +10,8 @@ import { NewsPhoto } from "@/components/NewsPhoto";
 import { MGlyph } from "@/components/Logo";
 import { SectionTitle } from "@/components/PageHero";
 import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from "@/components/icons";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const d = (ms: number) => ({ "--delay": `${ms}ms` }) as React.CSSProperties;
 

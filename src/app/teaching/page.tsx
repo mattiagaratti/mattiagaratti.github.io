@@ -7,7 +7,11 @@ import { PageBody, PageHero, SectionTitle } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { Clock, FileText, Plus } from "@/components/icons";
 
-export const metadata: Metadata = { title: "Teaching" };
+export const metadata: Metadata = {
+  title: "Teaching",
+  description: "Find the timetable, class diary, exercises and homework for Mattia Garatti’s calculus tutorials at Université Paris-Saclay.",
+  alternates: { canonical: "/teaching" },
+};
 
 function Label({ children }: { children: React.ReactNode }) {
   return <h4 className="eyebrow mb-4 mt-10 first:mt-0">{children}</h4>;
