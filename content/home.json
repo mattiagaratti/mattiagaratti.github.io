@@ -1,6 +1,6 @@
 {
   "$comment": "Home page. Paragraphs support [link](https://...), **bold** and *italic*. 'about' is the personal presentation; 'affiliationsText' and 'affiliations' are the paragraphs and cards in the Affiliations section.",
-  "photo": "images/Profile_pic2.jpg",
+  "photo": "images/Profile_pic3.jpg",
   "heroIntro": "Mathematician working on the Calculus of Variations and regularized optimal transport.",
   "affiliationsTitle": "Affiliations",
   "affiliationsText": [
