@@ -23,8 +23,8 @@
       "title": "Current position",
       "entries": [
         {
-          "when": "",
-          "title": "**Doctoral researcher** @ Laboratoire de mathématiques d'Orsay, Université Paris-Saclay",
+          "when": "2025–present",
+          "title": "**Doctoral researcher** at the Laboratoire de mathématiques d’Orsay, Université Paris-Saclay",
           "details": [
             {
               "label": "Thesis",
@@ -43,7 +43,7 @@
       "entries": [
         {
           "when": "July 15, 2025",
-          "title": "Master’s degree in Mathematics @ Università Cattolica del Sacro Cuore - sede di Brescia",
+          "title": "**Master’s degree in Mathematics**, Università Cattolica del Sacro Cuore, Brescia, Italy",
           "details": [
             {
               "label": "Thesis",
@@ -59,13 +59,13 @@
             },
             {
               "label": "Grade",
-              "value": "110/110 cum laude"
+              "value": "110 cum laude"
             }
           ]
         },
         {
           "when": "July 11, 2023",
-          "title": "Bachelor’s degree in Mathematics @ Università Cattolica del Sacro Cuore - sede di Brescia",
+          "title": "**Bachelor’s degree in Mathematics**, Università Cattolica del Sacro Cuore, Brescia, Italy",
           "details": [
             {
               "label": "Thesis",
@@ -77,24 +77,95 @@
             },
             {
               "label": "Grade",
-              "value": "110/110 cum laude"
+              "value": "110 cum laude"
             }
           ]
         }
       ]
     },
     {
-      "title": "Work experience",
+      "title": "Teaching",
       "entries": [
         {
-          "when": "June, 2025",
-          "title": "MathExcellence 2025: corso di eccellenza in Matematica @ Università Cattolica del Sacro Cuore - sede di Brescia",
-          "description": "Assistance and tutoring activities (5 hours)"
+          "when": "2026–2027",
+          "title": "**Teaching assistant**, Université Paris-Saclay, Orsay, France",
+          "description": "Teaching autonomy, shared decision-making, exam invigilation and marking.",
+          "details": [
+            {
+              "label": "Tutorials (TD)",
+              "value": "*Analyse – Calculus renforcé* · 30\u00a0h"
+            },
+            {
+              "label": "Practical classes (TP)",
+              "value": "*Calcul Numérique 2* · 24\u00a0h"
+            },
+            {
+              "label": "Oral exams",
+              "value": "*Oraux de Mathématiques* · 12\u00a0h"
+            }
+          ]
         },
         {
-          "when": "2023-2025",
-          "title": "Math writer @ Zanichelli editore S.p.A.",
-          "description": "Teamwork with the editorial staff. In particular, autonomous creation of exercises of varying difficulty to be included in future high school publications."
+          "when": "2024–2025",
+          "title": "**Teaching assistant**, Università Cattolica del Sacro Cuore, Brescia, Italy",
+          "details": [
+            {
+              "label": "Problem-solving sessions",
+              "value": "*MathExcellence 2025* · 5\u00a0h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Awards",
+      "entries": [
+        {
+          "when": "December 14, 2026",
+          "title": "[**Premio Agostino Gemelli**](https://associazionenecchi.unicatt.it/associazione-necchi-home-premio-gemelli)",
+          "description": "Awarded by [Associazione Ludovico Necchi](https://associazionenecchi.unicatt.it/) to the top graduate of the Faculty of Mathematics, Physics and Natural Sciences at Università Cattolica del Sacro Cuore."
+        },
+        {
+          "when": "2025",
+          "title": "**“Smart” study award**, Università Cattolica del Sacro Cuore",
+          "description": "Awarded to the university’s top 100 students."
+        },
+        {
+          "when": "2017–2026",
+          "title": "**Merit scholarship**, Tenaris"
+        },
+        {
+          "when": "2021–2025",
+          "title": "**Merit scholarship**, Consorzio del Bacino Imbrifero Montano dell’Oglio"
+        }
+      ]
+    },
+    {
+      "title": "Academic service",
+      "entries": [
+        {
+          "when": "2026–present",
+          "title": "**Co-organizer** of the [GdT OT-PDE-ML seminar](https://parma-inria.github.io/gdt-ot-pde-ml/)",
+          "description": "Monthly seminar on optimal transport, partial differential equations and machine learning."
+        },
+        {
+          "when": "2026–present",
+          "title": "**Website manager** for the [ParMA research team](https://parma-inria.github.io/)"
+        },
+        {
+          "when": "2024–2025",
+          "title": "**Student representative**, Joint Teachers–Students Commission, Università Cattolica del Sacro Cuore",
+          "description": "Represented students in the commission’s review of the university’s quality assurance procedures."
+        }
+      ]
+    },
+    {
+      "title": "Professional experience",
+      "entries": [
+        {
+          "when": "2023–2025",
+          "title": "**Mathematics writer**, Zanichelli editore S.p.A., Bologna, Italy",
+          "description": "Developed mathematics exercises of varying difficulty for high school textbooks in collaboration with the editorial team."
         }
       ]
     }
